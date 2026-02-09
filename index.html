@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 🐻💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Short+Stack&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Short Stack', cursive;
+            background: linear-gradient(to bottom, #ffd1dc, #ffebf3);
+            color: #8b4513;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .valentine-question {
+            font-size: 3.5rem;
+            margin-bottom: 50px;
+            text-shadow: 3px 3px 0 #ffb6c1;
+            animation: float 3s infinite ease-in-out;
+            max-width: 90%;
+            padding: 20px;
+        }
+        
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .valentine-btn {
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+            font-size: 2rem;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(139, 69, 19, 0.2);
+            min-width: 180px;
+        }
+        
+        .yes-btn {
+            background-color: #ff6b8b;
+            color: white;
+            border: 5px solid #ffb6c1;
+        }
+        
+        .yes-btn:hover {
+            background-color: #ff4d73;
+            transform: scale(1.1);
+        }
+        
+        .no-btn {
+            background-color: #87ceeb;
+            color: white;
+            border: 5px solid #b0e0e6;
+            position: relative;
+        }
+        
+        .no-btn:hover {
+            background-color: #6495ed;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .response-container {
+            animation: popIn 1s ease-out;
+            max-width: 800px;
+        }
+        
+        .response-message {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: #ff1493;
+            text-shadow: 2px 2px 0 #ffb6c1;
+        }
+        
+        .response-subtext {
+            font-size: 2.5rem;
+            color: #8b4513;
+            margin-top: 30px;
+        }
+        
+        /* Bear characters */
+        .bear {
+            position: absolute;
+            width: 100px;
+            height: 120px;
+            background: #8b4513;
+            border-radius: 50% 50% 40% 40%;
+            z-index: 1;
+            opacity: 0.9;
+        }
+        
+        .bear:before, .bear:after {
+            content: '';
+            position: absolute;
+            background: #8b4513;
+            border-radius: 50%;
+        }
+        
+        .bear:before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 10px;
+            box-shadow: 50px 0 0 #8b4513;
+        }
+        
+        .bear:after {
+            width: 20px;
+            height: 20px;
+            background: white;
+            top: 40px;
+            left: 20px;
+            box-shadow: 50px 0 0 white, 25px 40px 0 -5px white, 25px 40px 0 -5px white;
+        }
+        
+        .bear-heart {
+            position: absolute;
+            color: #ff6b8b;
+            font-size: 30px;
+            z-index: 2;
+            animation: floatHeart 3s infinite ease-in-out;
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes floatHeart {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+        
+        @keyframes runAway {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(100vw);
+            }
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .valentine-question {
+                font-size: 2.5rem;
+            }
+            
+            .response-message {
+                font-size: 3rem;
+            }
+            
+            .response-subtext {
+                font-size: 2rem;
+            }
+            
+            .valentine-btn {
+                font-size: 1.5rem;
+                padding: 15px 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .valentine-question {
+                font-size: 2rem;
+            }
+            
+            .response-message {
+                font-size: 2.5rem;
+            }
+            
+            .response-subtext {
+                font-size: 1.5rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="valentine-question">Will you be my Valentine? 🐻💖</div>
+        
+        <div class="buttons-container">
+            <button class="valentine-btn yes-btn">Yes 💕</button>
+            <button class="valentine-btn no-btn">No 🙈</button>
+        </div>
+        
+        <div class="response-container hidden">
+            <div class="response-message">Yes! I knew you'd say yes! 🥰</div>
+            <div class="response-subtext">Let's have a beary wonderful day together! 🐻❤️</div>
+        </div>
+    </div>
+
+    <!-- Bears will be generated here -->
+    <div id="bears-container"></div>
+
+    <script>
+        // Create floating bears
+        const bearsContainer = document.getElementById('bears-container');
+        
+        function createBear() {
+            const bear = document.createElement('div');
+            bear.classList.add('bear');
+            
+            // Random position
+            const leftPos = Math.random() * 100;
+            const size = 60 + Math.random() * 60;
+            
+            // Set bear properties
+            bear.style.left = `${leftPos}%`;
+            bear.style.top = `100%`;
+            bear.style.width = `${size}px`;
+            bear.style.height = `${size * 1.2}px`;
+            
+            // Random animation
+            const duration = 20 + Math.random() * 20;
+            const delay = Math.random() * 5;
+            bear.style.animation = `float ${duration}s infinite linear ${delay}s`;
+            
+            bearsContainer.appendChild(bear);
+            
+            // Add a heart above the bear
+            const heart = document.createElement('div');
+            heart.classList.add('bear-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = `${leftPos}%`;
+            heart.style.top = `90%`;
+            heart.style.animation = `floatHeart ${duration}s infinite linear ${delay}s`;
+            bearsContainer.appendChild(heart);
+            
+            // Remove after animation
+            setTimeout(() => {
+                if (bear.parentNode) bear.remove();
+                if (heart.parentNode) heart.remove();
+            }, (duration + delay) * 1000);
+        }
+        
+        // Create initial bears
+        for (let i = 0; i < 8; i++) {
+            setTimeout(() => createBear(), i * 1000);
+        }
+        
+        // Keep creating bears
+        setInterval(createBear, 3000);
+        
+        // "No" button escape functionality
+        const noButton = document.querySelector('.no-btn');
+        const yesButton = document.querySelector('.yes-btn');
+        const valentineQuestion = document.querySelector('.valentine-question');
+        const buttonsContainer = document.querySelector('.buttons-container');
+        const responseContainer = document.querySelector('.response-container');
+        
+        noButton.addEventListener('mouseover', function() {
+            // Move the button away
+            const containerRect = document.querySelector('.container').getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+            
+            const maxX = containerRect.width - buttonRect.width - 20;
+            const maxY = containerRect.height - buttonRect.height - 20;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noButton.style.position = 'absolute';
+            noButton.style.left = `${randomX}px`;
+            noButton.style.top = `${randomY}px`;
+        });
+        
+        noButton.addEventListener('click', function() {
+            // Run away animation
+            noButton.style.transition = 'all 0.8s ease-out';
+            noButton.style.transform = 'translateX(100vw)';
+            noButton.style.opacity = '0';
+            
+            // Reset after a moment
+            setTimeout(() => {
+                noButton.style.transition = 'all 0.5s ease-in';
+                noButton.style.transform = 'translateX(0)';
+                noButton.style.opacity = '1';
+                
+                // Move to new position
+                const containerRect = document.querySelector('.container').getBoundingClientRect();
+                const buttonRect = noButton.getBoundingClientRect();
+                const maxX = containerRect.width - buttonRect.width - 20;
+                const maxY = containerRect.height - buttonRect.height - 20;
+                
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                noButton.style.left = `${randomX}px`;
+                noButton.style.top = `${randomY}px`;
+            }, 1000);
+        });
+        
+        // "Yes" button functionality
+        yesButton.addEventListener('click', function() {
+            // Show response with exact messages you requested
+            valentineQuestion.classList.add('hidden');
+            buttonsContainer.classList.add('hidden');
+            responseContainer.classList.remove('hidden');
+            
+            // Create celebration bears
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => createBear(), i * 200);
+            }
+            
+            // Change background to celebration colors
+            document.body.style.background = 'linear-gradient(to bottom, #ffb6c1, #ffd1dc)';
+        });
+    </script>
+</body>
+</html>
